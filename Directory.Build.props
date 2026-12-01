@@ -1,0 +1,14 @@
+<Project>
+
+  <ItemGroup Condition="'$(MSBuildProjectName)' != 'Common'">
+    <ProjectReference Include="$(MSBuildThisFileDirectory)Common/Common.csproj" />
+    <None Include="$(MSBuildProjectDirectory)/test.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(MSBuildProjectDirectory)/real.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="EnsureInputFilesExist" BeforeTargets="PrepareForBuild" Condition="'$(OutputType)' == 'Exe'">
+    <Touch Files="$(MSBuildProjectDirectory)/test.txt" AlwaysCreate="true" Condition="!Exists('$(MSBuildProjectDirectory)/test.txt')" />
+    <Touch Files="$(MSBuildProjectDirectory)/real.txt" AlwaysCreate="true" Condition="!Exists('$(MSBuildProjectDirectory)/real.txt')" />
+  </Target>
+
+</Project>
