@@ -34,8 +34,8 @@ dotnet run --project D1
 
 ## Adding a new day
 
-1. `dotnet new console -n D2 -f net10.0`
-2. `dotnet sln AdventOfCode2026.slnx add D2/D2.csproj`
+1. `dotnet new console -n D3 -f net10.0`
+2. `dotnet sln AdventOfCode2026.slnx add D3/D3.csproj`
 3. Build once to create empty `test.txt`, `test2.txt` and `real.txt`, then paste the examples and the puzzle input into them.
 4. Write the solution in `Program.cs`:
 
@@ -61,3 +61,10 @@ Count how often each number appears in the input, then sort the numbers by frequ
 
 - **Part 1:** the product of the 3 most frequent numbers ("Max").
 - **Part 2:** the product of the 3 least frequent numbers ("Min").
+
+### Day 2
+
+Each input line is a program: a string of colors from the cycle `r o y g b v` (red → orange → yellow → green → blue → violet → back to red). Starting on red, the program visits each color in turn, always moving forward around the cycle. Moving to a later color costs the gap between them, wrapping around costs the rest of the cycle plus the gap, and moving to the same color costs a full lap (6).
+
+- **Part 1:** the total distance of the program in its given order.
+- **Part 2:** the longest possible distance when the colors may be reordered. Visit all the reds first (each costs a full lap), then the other colors from violet down to orange, so that every step except the first one after the reds wraps around the cycle.
